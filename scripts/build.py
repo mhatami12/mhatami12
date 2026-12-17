@@ -202,12 +202,13 @@ def skyline(d):
 
 # ------------------------------------------------------------------ stack
 def stack(d):
-    items = sorted(d["langs"].items(), key=lambda kv: -kv[1][0])[:6]
-    total = sum(v[0] for _, v in items) or 1
+    allitems = sorted(d["langs"].items(), key=lambda kv: -kv[1][0])
+    total = sum(v[0] for _, v in allitems) or 1
+    items = allitems[:10]
     h = 120 + 44 * len(items)
     s = [t(40, 60, "Language stack", 26, TXT, SANS, 700),
          t(W - 40, 60, "$ stack --by-bytes", 13, MUTED, MONO, anchor="end"),
-         t(40, 88, "share of code across my public repositories", 13, ACC, MONO)]
+         t(40, 88, "share of code (bytes) across my public repositories", 13, ACC, MONO)]
     for i, (n, (size, col)) in enumerate(items):
         y = 132 + i * 44
         pct = 100 * size / total
@@ -215,7 +216,8 @@ def stack(d):
         s.append(t(64, y, n, 16, TXT, MONO))
         s.append(f'<rect x="330" y="{y-12}" width="540" height="12" rx="6" fill="{PANEL}"/>')
         s.append(f'<rect x="330" y="{y-12}" width="{max(6, 540*pct/100):.1f}" height="12" rx="6" fill="{col}"/>')
-        s.append(t(W - 40, y, f"{pct:.0f}%", 14, MUTED, MONO, anchor="end"))
+        label = f"{pct:.0f}%" if pct >= 1 else ("<1%" if pct >= 0.1 else "<0.1%")
+        s.append(t(W - 40, y, label, 14, MUTED, MONO, anchor="end"))
     return shell(h, "".join(s))
 
 

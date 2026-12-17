@@ -21,9 +21,11 @@ I build and evaluate **LLM systems**, and I care most about finding out where th
 - Stage-level tracing with request IDs, so every wrong answer can be traced to one stage
 - Deployed as Docker containers on a GPU server, with GPU memory sized from the KV-cache needs under load
 
-**LLM Attribution & AI-Generated Text Detection** · research project, 7-person team
-- Statistical detectors (Log-Likelihood, Log-Rank) on token-level scores from GPT-2 Medium and mGPT, with a Logistic Regression classifier
-- Evaluated on four benchmarks, including out-of-domain and unseen-model settings (Macro F1)
+**LLM Attribution & AI-Generated Text Detection** · Research Case Study, M.Sc. NLP · group project
+- Responsible for the zero-shot statistical methods (Log-Likelihood, Log-Rank) and their comparison with fine-tuned transformer models
+- Scoring pipeline with GPT-2 Medium (mGPT for Portuguese) and a logistic-regression classifier, evaluated on MGTBench, Ghostbuster, a Tweets dataset and Oliveira
+- Reproduced the MGTBench paper experiments and explained why the statistical methods transfer well to unseen essays (score separability and threshold transfer, not text length)
+- Question-context scoring on TruthfulQA, inspired by the Binoculars paper, evaluated with bootstrap confidence intervals
 
 **Backend before AI** · most recently the PHP/Laravel backend of [Blossom](https://www.blossomapp.com), with event-driven microservices, RabbitMQ, MySQL and MongoDB
 

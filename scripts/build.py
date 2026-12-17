@@ -13,9 +13,9 @@ from datetime import date
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "mhatami12")
 NAME = "Maryam Hatami"
-ROLE = "Applied AI Engineer · RAG & Backend"
-SUB = "MSc NLP · Universität Trier · Backend: PHP, Node.js, Python"
-TAGS = [("RAG", "#c4a7ff"), ("LLM evaluation", "#7dd3fc"), ("PHP / Laravel", "#fbbf24"), ("Python", "#86efac")]
+ROLE = "Applied AI Engineer · RAG & LLM Systems"
+SUB = "MSc NLP · Universität Trier · 8 yrs backend: PHP, Node.js, Python"
+TAGS = [("RAG", "#c4a7ff"), ("LLM evaluation", "#7dd3fc"), ("vLLM · Docker", "#86efac"), ("PHP / Laravel", "#fbbf24")]
 
 W = 1000
 BG, PANEL, LINE = "#0f0c17", "#17131f", "#2a2338"
@@ -111,14 +111,14 @@ def t(xp, yp, s, size=16, fill=TXT, font=SANS, weight=400, anchor="start", extra
 # ------------------------------------------------------------------ header
 def pipeline(x0, y0):
     """Small vertical diagram of the RAG pipeline I build."""
-    steps = [("query", "multi-part questions split first"),
-             ("hybrid retrieve", "bge-m3 dense + keyword"),
-             ("rerank", "CrossEncoder + threshold"),
-             ("generate", "Qwen2.5-7B on vLLM"),
-             ("verify", "every sentence vs. source")]
+    steps = [("rewrite", "typo fix, entities, sub-questions"),
+             ("hybrid retrieve", "bge-m3 + spaCy keyword fusion"),
+             ("rerank + filter", "cross-encoder, score fallback"),
+             ("generate", "Qwen2.5-7B-AWQ on vLLM"),
+             ("validate", "every sentence vs. context")]
     s = [f'<rect x="{x0}" y="{y0}" width="330" height="292" rx="14" fill="{PANEL}" stroke="{LINE}"/>',
          t(x0 + 20, y0 + 30, "rag.pipeline()", 13, MUTED, MONO),
-         t(x0 + 310, y0 + 30, "● live", 13, "#86efac", MONO, anchor="end")]
+         t(x0 + 310, y0 + 30, "● prod Dec 2026", 13, "#86efac", MONO, anchor="end")]
     for i, (a, b) in enumerate(steps):
         cy = y0 + 64 + i * 48
         last = i == len(steps) - 1

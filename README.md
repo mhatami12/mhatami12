@@ -10,14 +10,27 @@
 
 ### About me
 
-Applied AI Engineer, currently doing my **MSc in Natural Language Processing** at the University of Trier.
-I build **retrieval-augmented generation** systems and LLM applications, from evaluation to deployment, on top of years of backend work with **PHP/Laravel, Node.js and Python**.
+Applied AI Engineer, currently doing my **MSc in Natural Language Processing** at the University of Trier, with **eight years of backend development** (PHP/Laravel, Node.js, Python) behind me.
+I build and evaluate **LLM systems**, and I care most about finding out where they fail, and why.
 
-**Interests**
-- Retrieval-Augmented Generation and LLM evaluation
-- Agentic workflows and grounding checks for LLM outputs
-- Backend architecture for AI systems in production
+### What I'm working on
+
+**RAG assistant for the M.Sc. NLP, Universität Trier** · student research assistant · goes into production end of December 2026
+- Modular Python/LlamaIndex pipeline: query rewriting → hybrid retrieval (bge-m3 in ChromaDB + spaCy keyword retriever) → cross-encoder reranking → filtering → generation with Qwen2.5-7B on vLLM → deterministic validation
+- Load tests with 1,000 questions from real student e-mails at 50 concurrent requests, plus an adversarial set (multilingual, out-of-scope, manipulative inputs)
+- Stage-level tracing with request IDs, so every wrong answer can be traced to one stage
+- Deployed as Docker containers on a GPU server, with GPU memory sized from the KV-cache needs under load
+
+**LLM Attribution & AI-Generated Text Detection** · research project, 7-person team
+- Statistical detectors (Log-Likelihood, Log-Rank) on token-level scores from GPT-2 Medium and mGPT, with a Logistic Regression classifier
+- Evaluated on four benchmarks, including out-of-domain and unseen-model settings (Macro F1)
+
+**Backend before AI** · most recently the PHP/Laravel backend of [Blossom](https://www.blossomapp.com), with event-driven microservices, RabbitMQ, MySQL and MongoDB
+
+### Looking for
+
+An **internship or working student role** in AI/NLP, LLM applications or backend engineering, in **Luxembourg or near Trier**, from January 2027.
 
 **Connect:** [LinkedIn](https://www.linkedin.com/in/maryam-hatamy)
 
-<sub>The cards above rebuild daily from my GitHub activity with a small GitHub Action. Some university projects live on the university's internal GitLab and can't be shared publicly.</sub>
+<sub>The cards above rebuild daily from my GitHub activity with a small GitHub Action. My university projects live on the university's internal GitLab and can't be shared publicly yet. I'm happy to walk through them in a call.</sub>

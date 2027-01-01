@@ -15,7 +15,7 @@ I build and evaluate **LLM systems**, and I care most about finding out where th
 
 ### What I'm working on
 
-**[RAG assistant for the M.Sc. NLP, Universität Trier](https://github.com/mhatami12/nlp_chatbot)** · student research assistant · goes into production end of December 2026
+**[RAG assistant for the M.Sc. NLP, Universität Trier](https://github.com/mhatami12/nlp_chatbot)** · student research assistant · goes into production in early 2027
 - Modular Python/LlamaIndex pipeline: query rewriting → hybrid retrieval (bge-m3 in ChromaDB + spaCy keyword retriever) → cross-encoder reranking → filtering → generation with Qwen2.5-7B on vLLM → deterministic validation
 - Load tests with 1,000 questions from real student e-mails at 50 concurrent requests, plus an adversarial set (multilingual, out-of-scope, manipulative inputs)
 - Stage-level tracing with request IDs, so every wrong answer can be traced to one stage

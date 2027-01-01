@@ -18,6 +18,8 @@ SUB = "MSc NLP · Universität Trier · 8 yrs backend: PHP, Node.js, Python"
 TAGS = [("RAG", "#c4a7ff"), ("LLM evaluation", "#7dd3fc"), ("vLLM · Docker", "#86efac"), ("PHP / Laravel", "#fbbf24")]
 
 W = 1000
+# Front-end templates and markup from older web projects; left out of the language card.
+HIDE_LANGS = {"Blade", "JavaScript", "CSS", "HTML", "SCSS", "Vue"}
 BG, PANEL, LINE = "#0f0c17", "#17131f", "#2a2338"
 TXT, MUTED, ACC, ACC2 = "#ece8f5", "#9a93ab", "#c4a7ff", "#8b6fd6"
 SANS = "Inter, Segoe UI, Helvetica, Arial, sans-serif"
@@ -118,7 +120,7 @@ def pipeline(x0, y0):
              ("validate", "every sentence vs. context")]
     s = [f'<rect x="{x0}" y="{y0}" width="330" height="292" rx="14" fill="{PANEL}" stroke="{LINE}"/>',
          t(x0 + 20, y0 + 30, "rag.pipeline()", 13, MUTED, MONO),
-         t(x0 + 310, y0 + 30, "● prod Dec 2026", 13, "#86efac", MONO, anchor="end")]
+         t(x0 + 310, y0 + 30, "● launch early 2027", 13, "#86efac", MONO, anchor="end")]
     for i, (a, b) in enumerate(steps):
         cy = y0 + 64 + i * 48
         last = i == len(steps) - 1
@@ -202,13 +204,13 @@ def skyline(d):
 
 # ------------------------------------------------------------------ stack
 def stack(d):
-    allitems = sorted(d["langs"].items(), key=lambda kv: -kv[1][0])
+    allitems = sorted(((n, v) for n, v in d["langs"].items() if n not in HIDE_LANGS), key=lambda kv: -kv[1][0])
     total = sum(v[0] for _, v in allitems) or 1
     items = allitems[:10]
     h = 120 + 44 * len(items)
     s = [t(40, 60, "Language stack", 26, TXT, SANS, 700),
          t(W - 40, 60, "$ stack --by-bytes", 13, MUTED, MONO, anchor="end"),
-         t(40, 88, "share of code (bytes) across my public repositories", 13, ACC, MONO)]
+         t(40, 88, "main languages (bytes) across my public repositories", 13, ACC, MONO)]
     for i, (n, (size, col)) in enumerate(items):
         y = 132 + i * 44
         pct = 100 * size / total
